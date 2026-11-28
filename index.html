@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOLTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>👁 IOLTrack</h2>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('stock')">IOL Stock</button>
+        <button onclick="showPage('patients')">Patients</button>
+        <button onclick="showPage('usage')">IOL Usage</button>
+        <button onclick="showPage('reports')">Reports</button>
+    </aside>
+
+    <main class="main">
+        <h1>IOL Stock & Patient Management</h1>
+
+        <section id="dashboard" class="page">
+            <h2>Dashboard</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total IOL Stock</h3>
+                    <h2>250</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Patients</h3>
+                    <h2>42</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Lenses Used</h3>
+                    <h2>48</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="stock" class="page hidden">
+            <h2>IOL Stock</h2>
+            <p>Here we will add stock details.</p>
+        </section>
+
+        <section id="patients" class="page hidden">
+            <h2>Patients</h2>
+            <p>Here we will add patient records.</p>
+        </section>
+
+        <section id="usage" class="page hidden">
+            <h2>IOL Usage</h2>
+            <p>Here we will record lenses used during surgery.</p>
+        </section>
+
+        <section id="reports" class="page hidden">
+            <h2>Reports</h2>
+            <p>Here we will create stock and patient reports.</p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
