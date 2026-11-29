@@ -127,3 +127,29 @@ body {
 #stock table {
     overflow-x: auto;
 }
+/* STOCK TABLE IMPROVEMENT */
+#stock table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#stock th,
+#stock td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: left;
+}
+
+#stock th {
+    background-color: #1e3a5f;
+    color: white;
+}
+
+#stock tbody tr:nth-child(even) {
+    background-color: #f2f6fa;
+}
+
+#stock tbody tr:hover {
+    background-color: #e3efff;
+}
