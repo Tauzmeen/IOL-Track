@@ -194,3 +194,34 @@ function cancelEdit() {
 
 // Initial display
 displayStock();
+// -------- FIREBASE LOGIN SYSTEM --------
+
+const loginForm = document.getElementById("loginForm");
+const loginScreen = document.getElementById("loginScreen");
+const loginMessage = document.getElementById("loginMessage");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+
+            loginMessage.textContent = "Login successful!";
+            loginMessage.style.color = "green";
+
+            loginScreen.classList.add("hidden");
+
+            alert("Welcome to IOL Track Clinic!");
+
+        } catch (error) {
+            loginMessage.textContent = "Invalid email or password.";
+            loginMessage.style.color = "red";
+
+            console.error("Login error:", error);
+        }
+    });
+}
