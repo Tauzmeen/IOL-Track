@@ -49,7 +49,7 @@ function showPage(pageId) {
     const selectedPage = document.getElementById(pageId);
     if (selectedPage) selectedPage.classList.remove("hidden");
 }
-
+window.showPage = showPage;
 // Load saved stock
 let stockRecords = [];
 
