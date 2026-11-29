@@ -21,12 +21,13 @@ import {
 
 // Firebase configuration
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-    appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCYBVJJ2cp1jstKRFwbnutevPytJ996vmM",
+  authDomain: "iol-track-clinic.firebaseapp.com",
+  projectId: "iol-track-clinic",
+  storageBucket: "iol-track-clinic.firebasestorage.app",
+  messagingSenderId: "844400968636",
+  appId: "1:844400968636:web:28891691fe922fa05221b9"
+};
 };
 
 // Initialize Firebase
