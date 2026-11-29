@@ -218,12 +218,12 @@ if (loginForm) {
 
             alert("Welcome to IOL Track Clinic!");
 
-        } catch (error) {
-            loginMessage.textContent = "Invalid email or password.";
-            loginMessage.style.color = "red";
+       } catch (error) {
+    loginMessage.textContent = "Login failed: " + error.code;
+    loginMessage.style.color = "red";
 
-            console.error("Login error:", error);
-        }
+    console.error("Firebase Login Error:", error);
+}
     });
 }
 // -------- CHECK FIREBASE LOGIN STATUS --------
