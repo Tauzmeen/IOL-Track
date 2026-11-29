@@ -1,23 +1,14 @@
 // ---------------- PAGE NAVIGATION ----------------
-
 function showPage(pageId) {
-    const pages = document.querySelectorAll(".page");
-
-    pages.forEach(function(page) {
+    document.querySelectorAll(".page").forEach(page => {
         page.classList.add("hidden");
     });
 
     const selectedPage = document.getElementById(pageId);
-
-    if (selectedPage) {
-        selectedPage.classList.remove("hidden");
-    }
+    if (selectedPage) selectedPage.classList.remove("hidden");
 }
 
-
-// ---------------- PERMANENT STOCK STORAGE ----------------
-
-// Load previously saved stock from Local Storage
+// Load saved stock
 let stockRecords = [];
 
 try {
@@ -26,22 +17,21 @@ try {
     stockRecords = [];
 }
 
-
-// Get the form and table
 const stockForm = document.getElementById("stockForm");
 const stockTableBody = document.getElementById("stockTableBody");
 
+let editingIndex = null;
 
-// ---------------- DISPLAY STOCK ----------------
+// Save stock to browser storage
+function saveStock() {
+    localStorage.setItem("iolStockRecords", JSON.stringify(stockRecords));
+}
 
+// Display stock table
 function displayStock() {
-
-    // Clear the old table rows
     stockTableBody.innerHTML = "";
 
-    // Display each saved record
-    stockRecords.forEach(function(stock) {
-
+    stockRecords.forEach((stock, index) => {
         const row = document.createElement("tr");
 
         const details = [
@@ -54,30 +44,80 @@ function displayStock() {
             stock.quantity
         ];
 
-        details.forEach(function(detail) {
-
+        details.forEach(detail => {
             const cell = document.createElement("td");
-
             cell.textContent = detail;
-
             row.appendChild(cell);
-
         });
 
-        stockTableBody.appendChild(row);
+        // Action buttons
+        const actionCell = document.createElement("td");
 
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.type = "button";
+        editButton.style.backgroundColor = "#2563eb";
+        editButton.style.color = "white";
+        editButton.onclick = () => editStock(index);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.type = "button";
+        deleteButton.style.backgroundColor = "#dc2626";
+        deleteButton.style.color = "white";
+        deleteButton.onclick = () => deleteStock(index);
+
+        actionCell.appendChild(editButton);
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        stockTableBody.appendChild(row);
     });
 }
 
+// Edit stock record
+function editStock(index) {
+    const stock = stockRecords[index];
 
-// ---------------- ADD NEW STOCK ----------------
+    document.getElementById("manufacturer").value = stock.manufacturer;
+    document.getElementById("lensModel").value = stock.lensModel;
+    document.getElementById("lensPower").value = stock.lensPower;
+    document.getElementById("serialNumber").value = stock.serialNumber;
+    document.getElementById("batchNumber").value = stock.batchNumber;
+    document.getElementById("expiryDate").value = stock.expiryDate;
+    document.getElementById("quantity").value = stock.quantity;
 
+    editingIndex = index;
+
+    const submitButton = stockForm.querySelector("button[type='submit']");
+    submitButton.textContent = "Save Update";
+
+    // Show stock page
+    showPage("stock");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Delete stock record
+function deleteStock(index) {
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this stock record?"
+    );
+
+    if (!confirmDelete) return;
+
+    stockRecords.splice(index, 1);
+    saveStock();
+    displayStock();
+
+    alert("Stock record deleted successfully!");
+}
+
+// Add or update stock
 stockForm.addEventListener("submit", function(event) {
-
     event.preventDefault();
 
-    const newStock = {
-
+    const stockData = {
         manufacturer: document.getElementById("manufacturer").value,
         lensModel: document.getElementById("lensModel").value,
         lensPower: document.getElementById("lensPower").value,
@@ -85,27 +125,30 @@ stockForm.addEventListener("submit", function(event) {
         batchNumber: document.getElementById("batchNumber").value,
         expiryDate: document.getElementById("expiryDate").value,
         quantity: document.getElementById("quantity").value
-
     };
 
-    // Add the new record to the array
-    stockRecords.push(newStock);
+    if (editingIndex !== null) {
+        stockRecords[editingIndex] = stockData;
+        alert("Stock updated successfully!");
+        editingIndex = null;
 
-    // Save all stock records permanently in this browser
-    localStorage.setItem("iolStockRecords", JSON.stringify(stockRecords));
+        stockForm.querySelector("button[type='submit']").textContent = "Add Stock";
+    } else {
+        stockRecords.push(stockData);
+        alert("Stock added successfully!");
+    }
 
-    // Display saved stock
+    saveStock();
     displayStock();
-
-    // Clear the form
     stockForm.reset();
-
-    alert("Stock saved successfully!");
-
 });
 
+// Cancel editing
+function cancelEdit() {
+    editingIndex = null;
+    stockForm.reset();
+    stockForm.querySelector("button[type='submit']").textContent = "Add Stock";
+}
 
-// ---------------- LOAD SAVED STOCK ----------------
-
-// Display records when website opens
+// Initial display
 displayStock();
