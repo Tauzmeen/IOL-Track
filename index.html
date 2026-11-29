@@ -7,7 +7,39 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="hidden">
 
+    <div class="login-box">
+
+        <h2>IOL Track Clinic</h2>
+        <p>Please login to continue</p>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email Address"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+</div>
     <aside class="sidebar">
         <h2>👁 IOLTrack</h2>
         <button onclick="showPage('dashboard')">Dashboard</button>
