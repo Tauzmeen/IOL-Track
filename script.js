@@ -225,3 +225,23 @@ if (loginForm) {
         }
     });
 }
+// -------- CHECK FIREBASE LOGIN STATUS --------
+
+onAuthStateChanged(auth, (user) => {
+
+    if (user) {
+        // User is logged in
+        document.body.classList.add("authenticated");
+        loginScreen.classList.add("hidden");
+
+        console.log("User is logged in:", user.email);
+
+    } else {
+        // User is logged out
+        document.body.classList.remove("authenticated");
+        loginScreen.classList.remove("hidden");
+
+        console.log("Please log in to access IOL Track.");
+    }
+
+});
