@@ -42,9 +42,56 @@
         </section>
 
         <section id="stock" class="page hidden">
-            <h2>IOL Stock</h2>
-            <p>Here we will add stock details.</p>
-        </section>
+
+    <h2>IOL Stock Management</h2>
+
+    <form id="stockForm">
+
+        <label>Manufacturer:</label>
+        <input type="text" id="manufacturer" required>
+
+        <label>Lens Model:</label>
+        <input type="text" id="lensModel" required>
+
+        <label>Lens Power:</label>
+        <input type="text" id="lensPower" required>
+
+        <label>Serial Number:</label>
+        <input type="text" id="serialNumber" required>
+
+        <label>Batch Number:</label>
+        <input type="text" id="batchNumber" required>
+
+        <label>Expiry Date:</label>
+        <input type="date" id="expiryDate" required>
+
+        <label>Quantity:</label>
+        <input type="number" id="quantity" required>
+
+        <button type="submit">Add Stock</button>
+
+    </form>
+
+    <h3>Stock Records</h3>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Manufacturer</th>
+                <th>Lens Model</th>
+                <th>Lens Power</th>
+                <th>Serial Number</th>
+                <th>Batch Number</th>
+                <th>Expiry Date</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+
+        <tbody id="stockTableBody">
+        </tbody>
+    </table>
+
+</section>
 
         <section id="patients" class="page hidden">
             <h2>Patients</h2>
