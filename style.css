@@ -232,3 +232,9 @@ body {
     margin-top: 15px;
     font-size: 14px;
 }
+/* Hide clinic app until login is verified */
+
+body:not(.authenticated) .sidebar,
+body:not(.authenticated) .main {
+    display: none !important;
+}
